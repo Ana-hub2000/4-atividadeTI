@@ -1,0 +1,122 @@
+<html>
+<head>
+<meta content="text/html; charset = UTF-8" http-equiv="content-type">
+<title>Controle de Estoque</title>
+
+<style>
+	* {
+	    box-sizing: border-box;
+	    font-family: Arial, sans-serif;
+	}
+	tr {
+	    display: table-row;
+	    vertical-align: inherit;
+	    unicode-bidi: isolate;
+	  background-color: transparent;
+	}
+	tbody {
+	    background-color: transparent;
+	}
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffe0ec, #fff7cc);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+.list {
+    width: 80%;
+    margin: 20px auto;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+form {
+    background-color: transparent;
+}
+
+h1 {
+    margin-top: 30px;
+    color: #333;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+input {
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #ff8fab;
+    outline: none;
+}
+
+.button {
+    background: #ff8fab;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #ff5c8a;
+}
+
+.list {
+    margin-top: 30px;
+    width: 350px;
+}
+</style>
+</head>
+
+<script type="text/javascript">
+function confirmarDeleteProduto(id, descricao, preco) {  
+    if (confirm('Confirmar a exclusão do produto [' + descricao + '] (ID ' + id + ') com preço R$ ' + preco)) {  
+        location.href = '/produto/delete/' + id;
+    }
+}
+
+function onLoad() {
+    if(document.getElementById("msg").value != ""){
+        alert(document.getElementById("msg").value);
+    }
+}
+</script>
+
+<body onload="onLoad()">
+
+<h1>📦 Controle de Estoque</h1>
+
+<input type="hidden" id="msg" name="msg" value="">
+
+<div class="container">
+    <UM-PRODUTO>
+</div>
+
+<div class="list">
+    <LISTAR-PRODUTO>
+</div>
+
+
+</body>
+</html>
